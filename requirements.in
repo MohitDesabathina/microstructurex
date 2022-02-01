@@ -1,0 +1,9 @@
+numpy
+scipy
+fastapi
+uvicorn
+pytest
+httpx
+cmake
+ninja
+pybind11

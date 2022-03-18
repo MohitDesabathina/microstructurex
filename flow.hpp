@@ -34,4 +34,15 @@ inline Tape generate(unsigned seed,int count,double branch) {
     return events;
 }
 
+struct Book {
+    int bid,ask;
+};
+inline Book quotes(double mid,int inv,double risk,double horizon){
+    if(risk==0) return {int(std::floor(mid-1)),int(std::ceil(mid+1))};
+    double center=mid-inv*risk*horizon;
+    double half=.5*risk*horizon+std::log1p(risk)/risk;
+    return {std::min(int(std::floor(mid))-1,int(std::floor(center-half))),
+            std::max(int(std::ceil(mid))+1,int(std::ceil(center+half)))};
+}
+
 }

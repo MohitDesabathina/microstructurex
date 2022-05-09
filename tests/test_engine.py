@@ -19,3 +19,8 @@ def test_replay():
     assert analyze(impact=6)['policy']['impact']==pytest.approx(2*r['policy']['impact'])
     assert analyze(risk=0)['policy']==r['base']
 
+def test_invalid():
+    for opts in [dict(events=0),dict(depth=-1),dict(excitation=100),dict(fee=-1)]:
+        with pytest.raises(ValueError):
+            analyze(**opts)
+

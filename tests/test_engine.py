@@ -24,3 +24,10 @@ def test_invalid():
         with pytest.raises(ValueError):
             analyze(**opts)
 
+def test_feed():
+    m=['1,1,5,10,101,-1','2,4,5,5,101,-1']
+    b=['101,10,99,6','101,5,99,6']
+    assert lobster(m,b)==dict(rows=2,ofi=5,signed_executions=5)
+    for x,y in [([],[]),(m,b[:1]),(m[::-1],b),(m,['99,1,101,1']*2),(['bad'],b)]:
+        with pytest.raises(ValueError):
+            lobster(x,y)

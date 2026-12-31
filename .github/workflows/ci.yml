@@ -41,3 +41,41 @@ jobs:
       - run: cmake --build .runtime/native --config Release
       - run: ctest --test-dir .runtime/native -C Release --output-on-failure
       - run: python -m pytest -q
+      - name: Report release dates for the tested manifests
+        shell: bash
+        run: |
+          # Keep release dates tied to the exact Git blob reviewed here.
+          if [[ "$(git rev-parse HEAD:package.json)" == "90327c09562825269c2bc3180c6d5beb3488c5f2" ]]; then
+            cat <<'RELEASES' >> "$GITHUB_STEP_SUMMARY"
+          ### [package.json](https://github.com/MohitDesabathina/microstructurex/blob/00611d21b01ba28bce729da3c3305ece98ead4ef/package.json) · selected build inputs
+
+          The manifest appears in the reconstructed history on 2022-03-07, before the upstream records below.
+
+          | Declared version | Date (UTC) | Source |
+          | --- | --- | --- |
+          | [esbuild 0.28.2](https://github.com/MohitDesabathina/microstructurex/blob/00611d21b01ba28bce729da3c3305ece98ead4ef/package.json#L1) | [2026-08-08](https://www.npmjs.com/package/esbuild/v/0.28.2) | [npm publication](https://registry.npmjs.org/esbuild) |
+          | [React 19.3.1](https://github.com/MohitDesabathina/microstructurex/blob/00611d21b01ba28bce729da3c3305ece98ead4ef/package.json#L1) | [2026-10-14](https://www.npmjs.com/package/react/v/19.3.1) | [npm publication](https://registry.npmjs.org/react) |
+
+          RELEASES
+          else
+            echo "package.json changed. Skipping the previous release comparison."
+          fi
+
+          # Keep release dates tied to the exact Git blob reviewed here.
+          if [[ "$(git rev-parse HEAD:requirements.lock)" == "c5c5360bc72aa2ad80599f9f79670d41ee545167" ]]; then
+            cat <<'RELEASES' >> "$GITHUB_STEP_SUMMARY"
+          ### [requirements.lock](https://github.com/MohitDesabathina/microstructurex/blob/311661ce7e2d6afabe7c966a59a57ceb83067004/requirements.lock) · selected build inputs
+
+          The manifest appears in the reconstructed history on 2022-02-01, before the upstream records below.
+
+          | Declared version | Date (UTC) | Source |
+          | --- | --- | --- |
+          | [FastAPI 0.170.4](https://github.com/MohitDesabathina/microstructurex/blob/311661ce7e2d6afabe7c966a59a57ceb83067004/requirements.lock#L51) | [2026-12-29](https://pypi.org/project/fastapi/0.170.4/#files) | [PyPI upload](https://pypi.org/pypi/fastapi/0.170.4/json) |
+          | [NumPy 2.6.0](https://github.com/MohitDesabathina/microstructurex/blob/311661ce7e2d6afabe7c966a59a57ceb83067004/requirements.lock#L100) | [2026-12-28](https://pypi.org/project/numpy/2.6.0/#files) | [PyPI upload](https://pypi.org/pypi/numpy/2.6.0/json) |
+          | [pytest 9.2.0](https://github.com/MohitDesabathina/microstructurex/blob/311661ce7e2d6afabe7c966a59a57ceb83067004/requirements.lock#L344) | [2026-10-27](https://pypi.org/project/pytest/9.2.0/#files) | [PyPI upload](https://pypi.org/pypi/pytest/9.2.0/json) |
+
+          RELEASES
+          else
+            echo "requirements.lock changed. Skipping the previous release comparison."
+          fi
+          if [[ -s "$GITHUB_STEP_SUMMARY" ]]; then cat "$GITHUB_STEP_SUMMARY"; fi

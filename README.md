@@ -1,4 +1,8 @@
-# microstructure
+# MicrostructureX
+
+A C++ simulator generates clustered buy and sell events with two Hawkes processes. The Python analysis tracks inventory and drawdown across the full replay, even when the chart samples only a subset of events.
+
+[Implementation](flow.hpp) · [Tests](tests/test_engine.py) · [Specification](SPEC.md) · [Screenshot](docs/light.png)
 
 Inventory risk uses every replay event. Drawdown starts from zero and reports the first worst loss from a prior high. Peak position is in absolute lots. Export includes calculated inputs, exact statistics and sampled chart points. Rebuild the native module and UI after updating. Synthetic fills omit liquidation and exchange latency.
 
@@ -17,3 +21,7 @@ Requires VS C++ x64 Build Tools, Windows SDK and vswhere on Windows, or Xcode co
 A branch fraction below one determines excitation after aggressive arrivals. A one-lot passive quote loses its queue on a price change or fill. Qualifying arrivals within 1.5 ticks consume volume ahead. Excess size after filling one lot is discarded. Adaptive quotes use a rolling ten-second cycle, normalized variance and intensity slope one, then tick rounding. Risk zero selects symmetric quotes. Midpoint impact is proportional to signed square root of trade size. Shortfall is measured against the initial midpoint, fees included. Net inventory is marked without liquidation.
 
 For local paired headerless LOBSTER data run .venv/Scripts/python.exe engine.py messages.csv orderbook.csv. Use event types 1–5 only, six message fields and up to 50 levels in repeated ask price, ask size, bid price, bid size order. Only the best level enters OFI. Halt and auction messages are rejected. This reports signed executions and OFI separately from the simulated fill model.
+
+## Project history
+
+Some Git dates represent reconstructed portfolio milestones and may differ from actual development dates. [Development notes](STATUS.md) record local checks and limitations.
